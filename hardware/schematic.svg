@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>Weather station wiring schematic</title>
+  <style>
+    .box{fill:#fff;stroke:#333;stroke-width:1.5}
+    .mcu{fill:#f4f7fb;stroke:#1f4e8c;stroke-width:2}
+    .aux{fill:#fbf8f0;stroke:#8a6d1d;stroke-width:1.5;stroke-dasharray:6 4}
+    .pwr{fill:#f3faf3;stroke:#2d7a3a;stroke-width:1.5}
+    .w{fill:none;stroke-width:1.8}
+    .sig{stroke:#1f4e8c}.pw{stroke:#c0392b}.gn{stroke:#444}.i2c{stroke:#8a6d1d;stroke-width:3.5}.set{stroke:#7a3fa0}
+    .part{fill:none;stroke:#222;stroke-width:1.6}
+    .h{font-size:15px;font-weight:bold}
+    .s{font-size:11.5px;fill:#555}
+    .m{font-family:monospace;font-size:12px}
+    .pin{font-family:monospace;font-size:12px;fill:#1f4e8c}
+  </style>
+  <rect width="1200" height="880" fill="#fff"/>
+  <text x="20" y="30" class="h" style="font-size:19px">Volundarhus weather station: wiring</text>
+  <text x="20" y="48" class="s">Pins from firmware/*.h and hardware/README.md. Blue = signal, red = power, grey = ground, gold = I2C (Qwiic), purple = PMSA003I SET.</text>
+
+  <!-- ===== Carrier ===== -->
+  <rect class="mcu" x="440" y="80" width="320" height="470" rx="8"/>
+  <text x="600" y="105" class="h" text-anchor="middle">SparkFun Weather Carrier</text>
+  <text x="600" y="122" class="s" text-anchor="middle">MicroMod ESP32 (16 MB), powered at the 3V3 pin</text>
+  <text x="600" y="138" class="s" text-anchor="middle">on-board BME280 (0x77) shares the bus, not read</text>
+  <g class="pin">
+    <text x="452" y="174">D1  GPIO27</text>
+    <text x="452" y="294">D0  GPIO14</text>
+    <text x="452" y="354">A1  GPIO35</text>
+    <text x="452" y="414">GND</text>
+  </g>
+  <g class="pin" text-anchor="end">
+    <text x="748" y="174">Qwiic (I2C)</text>
+    <text x="748" y="294">RX1  GPIO16</text>
+  </g>
+  <g class="pin" text-anchor="middle">
+    <text x="470" y="520">3V3</text>
+    <text x="520" y="520">GND</text>
+    <text x="630" y="520">G0</text><text x="630" y="535">GPIO15</text>
+    <text x="680" y="520">PWM0</text><text x="680" y="535">GPIO13</text>
+    <text x="730" y="520">A0</text><text x="730" y="535">GPIO34</text>
+  </g>
+
+  <!-- ===== Rain gauge ===== -->
+  <rect class="box" x="40" y="140" width="260" height="70" rx="6"/>
+  <text x="170" y="162" class="h" text-anchor="middle">Rain gauge (SEN-08942)</text>
+  <text x="170" y="180" class="s" text-anchor="middle">tipping-bucket reed switch, 0.2794 mm/tip</text>
+  <text x="170" y="196" class="s" text-anchor="middle">RJ11 "RAIN" jack</text>
+  <path class="w sig" d="M300 170 H440"/>
+  <text x="310" y="164" class="s">switch to GND</text>
+
+  <!-- ===== Anemometer + wind vane ===== -->
+  <rect class="box" x="40" y="225" width="260" height="230" rx="6"/>
+  <text x="170" y="247" class="h" text-anchor="middle">Anemometer + wind vane</text>
+  <text x="170" y="263" class="s" text-anchor="middle">RJ11 "WIND" jack</text>
+  <text x="52" y="282" class="s">Anemometer reed switch, 2.4 km/h per Hz</text>
+  <text x="52" y="332" class="s">Vane: 8 reed switches as a resistor ladder</text>
+  <path class="w sig" d="M300 294 H440"/>
+  <path class="w sig" d="M300 354 H440"/>
+  <path class="w gn"  d="M300 414 H440"/>
+  <path class="part" d="M60 294 H110 M110 294 L140 284 M150 294 H300"/>
+  <circle cx="110" cy="294" r="2.5" fill="#222"/><circle cx="150" cy="294" r="2.5" fill="#222"/>
+  <path class="part" d="M60 354 H130 l5 -8 l8 16 l8 -16 l8 16 l8 -16 l5 8 H300"/>
+  <path class="part" d="M60 414 H300"/>
+  <text x="310" y="288" class="s">to D0</text>
+  <text x="310" y="348" class="s">ladder to A1</text>
+  <text x="310" y="408" class="s">to GND</text>
+  <text x="52" y="438" class="s">Carrier pull-up on the vane line forms the divider</text>
+
+  <!-- ===== Aux box ===== -->
+  <rect class="aux" x="860" y="80" width="310" height="340" rx="8"/>
+  <text x="1015" y="102" class="h" text-anchor="middle">Auxiliary box (own enclosure)</text>
+  <rect class="box" x="880" y="120" width="270" height="80" rx="6"/>
+  <text x="1015" y="142" class="h" text-anchor="middle">Adafruit BME680 (#3660)</text>
+  <text x="1015" y="160" class="s" text-anchor="middle">I2C 0x76 (address pad soldered)</text>
+  <text x="1015" y="176" class="s" text-anchor="middle">temperature, humidity, pressure, gas</text>
+  <rect class="box" x="880" y="240" width="270" height="100" rx="6"/>
+  <text x="1015" y="262" class="h" text-anchor="middle">Adafruit PMSA003I (#4632)</text>
+  <text x="1015" y="280" class="s" text-anchor="middle">I2C 0x12, PM1 / PM2.5 / PM10, particle counts</text>
+  <text x="1015" y="296" class="s" text-anchor="middle">SET high = fan on, low = sleep</text>
+  <text x="1015" y="312" class="s" text-anchor="middle">RST unconnected</text>
+  <text x="1015" y="372" class="s" text-anchor="middle">Both breakouts daisy-chained on the Qwiic cable</text>
+  <text x="1015" y="388" class="s" text-anchor="middle">(carrier 3.3 V, GND, SDA, SCL)</text>
+
+  <path class="w i2c" d="M760 170 H860"/>
+  <path class="w i2c" d="M860 170 H880"/>
+  <text x="772" y="150" class="s">Qwiic cable</text><text x="772" y="192" class="s">3V3 GND</text><text x="772" y="206" class="s">SDA SCL</text>
+  <path class="w set" d="M760 294 H880"/>
+  <text x="772" y="286" class="s" style="fill:#7a3fa0">extra wire, SET</text>
+  <!-- pulldown -->
+  <circle cx="830" cy="294" r="3" fill="#7a3fa0"/>
+  <path class="w set" d="M830 294 V320"/>
+  <path class="part" d="M830 320 l-6 4 l12 8 l-12 8 l12 8 l-6 4 V356"/>
+  <path class="part" d="M818 356 h24 M822 361 h16 M826 366 h8"/>
+  <text x="850" y="338" class="m" style="display:none"></text>
+  <text x="850" y="388" class="s" text-anchor="end">330 Ω pull-down</text><text x="850" y="402" class="s" text-anchor="end">at the breakout</text>
+
+  <!-- ===== Power ===== -->
+  <rect class="pwr" x="30" y="600" width="1140" height="260" rx="8"/>
+  <text x="50" y="624" class="h">Power: CN3166 solar charger</text>
+
+  <rect class="box" x="50" y="650" width="170" height="60" rx="6"/>
+  <text x="135" y="673" class="h" text-anchor="middle">Solar panels</text>
+  <text x="135" y="690" class="s" text-anchor="middle">USB-C via barrel adapter</text>
+  <path class="w pw" d="M220 680 H280"/>
+  <text x="226" y="674" class="s">DC-044</text>
+
+  <rect class="box" x="50" y="745" width="170" height="70" rx="6"/>
+  <text x="135" y="767" class="h" text-anchor="middle">Battery</text>
+  <text x="135" y="784" class="s" text-anchor="middle">Horbupa E26-1S2P</text>
+  <text x="135" y="798" class="s" text-anchor="middle">2 × 18650 parallel, 5200 mAh</text>
+  <path class="w pw" d="M220 780 H280"/>
+
+  <rect class="box" x="280" y="650" width="200" height="170" rx="6"/>
+  <text x="380" y="670" class="h" text-anchor="middle">Charger board</text>
+  <g class="m">
+    <text x="440" y="694" text-anchor="end">3.3V out</text>
+    <text x="440" y="719" text-anchor="end">GND</text>
+    <text x="440" y="744" text-anchor="end">DONE</text>
+    <text x="440" y="769" text-anchor="end">CHRG</text>
+    <text x="440" y="794" text-anchor="end">V_BAT</text>
+  </g>
+  <!-- supply -->
+  <path class="w pw" d="M480 690 H470 V550"/>
+  <path class="w gn" d="M480 715 H520 V550"/>
+  <text x="528" y="590" class="s">station supply</text>
+  <!-- DONE / CHRG -->
+  <path class="w sig" d="M480 740 H630 V550"/>
+  <path class="w sig" d="M480 765 H680 V550"/>
+  <!-- battery divider -->
+  <path class="w sig" d="M480 790 H520"/>
+  <path class="part" d="M520 790 l6 -6 l8 12 l8 -12 l8 12 l8 -12 l8 12 l6 -6 H580"/>
+  <path class="w sig" d="M580 790 H730 V550"/>
+  <circle cx="730" cy="790" r="3" fill="#1f4e8c"/>
+  <path class="w sig" d="M730 790 V800"/>
+  <path class="part" d="M730 800 l-5 5 l10 7 l-10 7 l10 7 l-5 5 V826"/>
+  <path class="part" d="M718 826 h24 M722 831 h16 M726 836 h8"/>
+  <text x="530" y="778" class="m">4.7k</text>
+  <text x="746" y="820" class="m">10k</text>
+  <text x="746" y="780" class="s">tap: 2.0–2.9 V</text>
+
+  <!-- notes -->
+  <g class="s">
+    <text x="860" y="660" style="font-weight:bold;fill:#222">Notes</text>
+    <text x="860" y="682">Station runs from the charger's 3.3 V output.</text>
+    <text x="860" y="698">Charger 5 V output, carrier USB-C and battery</text>
+    <text x="860" y="714">inputs are unused in the field.</text>
+    <text x="860" y="738">V_BAT divider ratio 1.52 (calibrated).</text>
+    <text x="860" y="762">DONE low = full, CHRG low = charging,</text>
+    <text x="860" y="778">both low = no panel input (idle).</text>
+    <text x="860" y="802">Avoid PWM1 (GPIO12): strapping pin.</text>
+    <text x="860" y="826">Unplug USB or the 3V3 feed before flashing.</text>
+  </g>
+</svg>
