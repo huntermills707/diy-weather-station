@@ -2,6 +2,8 @@
 
 Hardware documentation for the weather station.
 
+![Wiring schematic](schematic.svg)
+
 Contents:
 
 - Weather Carrier board assembly and verification notes
@@ -10,6 +12,57 @@ Contents:
 - Weatherproof enclosure and radiation shield build
 - Site survey and mounting notes
 - Solar charging and battery performance test results
+
+## Parts list
+
+Compiled 2026-11-28 from this repo, the firmware, and `docs/close.jpg`. Items
+marked "unconfirmed" are read off the photo or inferred; check them against
+your order history and fill in model numbers and quantities.
+
+**Station**
+
+| Part | Detail | Source |
+| ---- | ------ | ------ |
+| SparkFun MicroMod ESP32 processor | 16 MB flash | `platformio.ini` |
+| SparkFun MicroMod Weather Carrier Board | RJ11 jacks, Qwiic, on-board BME280 (0x77, unused) | `docs/sensors.md` |
+| SparkFun Weather Meter Kit (SEN-08942) | Rain gauge, anemometer, wind vane, mounting arms | `docs/sensors.md` |
+| Adafruit BME680 (#3660) | Temperature, humidity, pressure, gas; address pad soldered to 0x76 | `docs/sensors.md` |
+| Adafruit PMSA003I (#4632) | Particulate sensor, I2C 0x12 | `docs/sensors.md` |
+| Qwiic cable, about 1 ft | Carrier to the auxiliary box | memory (JAE-74) |
+| 330 Ω resistor | SET pull-down, soldered at the PMSA003I breakout | `hardware/README.md` |
+| Hookup wire | One wire, GPIO16 (RX1) to SET | `hardware/README.md` |
+
+**Power**
+
+| Part | Detail | Source |
+| ---- | ------ | ------ |
+| WatangTech 5V Solar Charge Controller JEITA | Rebrand of Seengreat Solar Energy Manager C (CN3166) | `hardware/README.md` |
+| Horbupa E26-1S2P battery pack | 2 × 18650 in parallel, 3.7 V, 5200 mAh | `hardware/README.md` |
+| Solar panels, 2 | USB-C output; black flexible-looking panels in the photo (model unconfirmed) | README, photo |
+| USB-C to DC-044 barrel adapter | Panels to the charger's solar jack | `hardware/README.md` |
+| 4.7 kΩ and 10 kΩ resistors | V_BAT divider to GPIO34 | `hardware/README.md` |
+
+**Enclosure and mounting (unconfirmed, from the photo)**
+
+| Part | Detail |
+| ---- | ------ |
+| TICONN clear-lid hinged enclosure | Main box, with a perforated internal mounting plate |
+| Grey ABS box on top of the mast | Auxiliary box for the BME680 and PMSA003I (JAE-77) |
+| Weather Meter Kit mast adapter and arms | Hold the anemometer and vane either side of the box |
+| Steel mast tube with pipe clamps | Mounted to a painted wooden board on the deck rail |
+| Wall or board fixings | Screws and brackets (unconfirmed) |
+
+**Server and network**
+
+| Part | Detail | Source |
+| ---- | ------ | ------ |
+| Raspberry Pi 5 Model B, 8 GB | Hostname `weatherhub` | `docs/raspberry-pi.md` |
+| 256 GB NVMe SSD (with a Pi 5 NVMe adapter, unconfirmed) | Boot and data | `docs/raspberry-pi.md` |
+| Ethernet switch, mini rack | Pi on `eth0` | `docs/raspberry-pi.md` |
+
+Not in the repo, so not listed: the Pi's power supply and case or cooler,
+cable glands, the mast's exact dimensions, and the panel and enclosure
+model numbers.
 
 ## Solar charger and battery (JAE-73)
 
