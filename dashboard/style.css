@@ -540,36 +540,16 @@ a {
   font-size: 0.9rem;
 }
 
-.lofi-trace {
-  position: relative;
-  height: 56px;
-  margin: 12px 6px;
-}
-
-.lofi-trace:empty {
-  display: none;
-}
-
-.lofi-trace svg {
+#lofi-bars {
   display: block;
   width: 100%;
-  height: 100%;
+  height: 56px;
+  margin: 12px 0 4px;
+  color: var(--accent);
 }
 
-.lofi-trace polyline {
-  fill: none;
-  stroke: var(--temp);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
-
-.lofi-trace i {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  margin: -6px;
-  border-radius: 50%;
-  background: var(--text);
+#lofi-bars[hidden] {
+  display: none;
 }
 
 .lofi summary {
