@@ -34,7 +34,9 @@ One page, top to bottom:
    - **Wind**: the average, gust, and direction as a compass needle and a
      label ("from WNW (293°)"). The needle points into the wind, like the
      vane.
-4. **History**: a 24 h / 7 days / 30 days switch, then charts of
+4. **Lofi station**: generative music in two modes, played from the current
+   conditions and the last 24 hours ([lofi.md](lofi.md)). Silent until you press play.
+5. **History**: a 24 h / 7 days / 30 days switch, then charts of
    temperature (average line, min-max band when points are averages),
    humidity, station pressure, wind (average and gust), rain per interval,
    particulates (PM2.5 and PM10), VOC gas resistance, battery voltage, and
@@ -42,7 +44,7 @@ One page, top to bottom:
    one point is ("one five-minute reading" or "averages 2 h of readings").
    Touching or hovering a chart shows the time and values of the nearest
    point.
-5. **Station health**: the last reading time and age, readings in the last
+6. **Station health**: the last reading time and age, readings in the last
    24 hours out of 288, reboots in the last 24 hours, uptime, station clock
    sync, WiFi signal (good ≥ -60 dBm, fair ≥ -70 dBm, weak below), BME680
    and PMSA003I status (BME280 for readings before JAE-74), readings with [data-quality flags](data-quality.md) in the last

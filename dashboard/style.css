@@ -479,3 +479,117 @@ a {
   border: 1px solid var(--border);
   vertical-align: baseline;
 }
+
+/* Lofi station (lofi.js). */
+.lofi {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.lofi-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.lofi-controls button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lofi-controls button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.lofi-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lofi-controls input {
+  width: 110px;
+  accent-color: var(--accent);
+}
+
+.lofi-controls select {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.lofi-controls label,
+.lofi-controls span,
+.lofi summary {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lofi-trace {
+  position: relative;
+  height: 56px;
+  margin: 12px 6px;
+}
+
+.lofi-trace:empty {
+  display: none;
+}
+
+.lofi-trace svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lofi-trace polyline {
+  fill: none;
+  stroke: var(--temp);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.lofi-trace i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.lofi summary {
+  padding: 12px 0 4px;
+  cursor: pointer;
+}
+
+.lofi .note {
+  margin: 4px 0;
+}
+
+.lofi .health {
+  border: 0;
+}
+
+.lofi .health div {
+  padding-left: 0;
+}
+
+.lofi .health small {
+  display: block;
+  color: var(--muted);
+}

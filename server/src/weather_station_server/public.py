@@ -126,7 +126,7 @@ async def guard(request: Request, call_next: Callable[[Request], Awaitable[Respo
 def public_index() -> str:
     """The dashboard page without its LAN-only parts, with versioned asset links.
 
-    Cloudflare caches app.js and style.css for hours but not the page, so a
+    Cloudflare caches the scripts and styles for hours but not the page, so a
     deploy would otherwise pair a new page with an old script. A content hash
     in each link (``app.js?v=...``) gives every version its own cache entry.
     """
@@ -145,7 +145,7 @@ async def index() -> HTMLResponse:
 
 
 # Only the page's own files: nothing else in dashboard/ (its README) is published.
-ASSETS = {"app.js": "text/javascript", "style.css": "text/css"}
+ASSETS = {"app.js": "text/javascript", "lofi.js": "text/javascript", "style.css": "text/css"}
 
 
 @app.get("/{name}", include_in_schema=False, responses={404: {}})

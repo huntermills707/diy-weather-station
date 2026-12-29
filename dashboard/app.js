@@ -249,6 +249,7 @@ function renderCurrent(data) {
     setText("air-detail", "");
     field("wind-arrow").style.display = "none";
     document.getElementById("health").replaceChildren();
+    renderLofi(data);
     return;
   }
 
@@ -267,6 +268,7 @@ function renderCurrent(data) {
   }
 
   renderConditions(data);
+  renderLofi(data);
   renderHealth(data);
 }
 
@@ -902,6 +904,7 @@ function start() {
   for (const button of document.querySelectorAll("[data-units]")) {
     button.addEventListener("click", () => selectUnits(button.dataset.units));
   }
+  startLofi();
   selectUnits(state.units);
   let frame = 0;
   new ResizeObserver(() => {
