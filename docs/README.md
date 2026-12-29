@@ -9,6 +9,8 @@ Project documentation.
   totals, and derived metrics for the dashboard
 - [Dashboard design](dashboard.md) — layout, timestamps, and how stale or
   unavailable data is shown
+- [Lofi station](lofi.md) — generative music on the dashboard, played from
+  the weather
 - [Public dashboard](public-dashboard.md) — the read-only internet copy
   through a Cloudflare Tunnel: what is published, rate limits, logging
 - [Database](database.md) — SQLite schema, timestamps, retention, and

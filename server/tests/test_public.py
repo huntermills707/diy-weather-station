@@ -26,17 +26,18 @@ def test_serves_dashboard_without_lan_links(public_client: TestClient) -> None:
     for path in ("/", "/index.html"):
         response = public_client.get(path)
         assert response.status_code == 200
-        assert "<title>Volundarhus Weather: Santa Rosa, CA</title>" in response.text
+        assert "<title>Lofi Weather: Santa Rosa, CA</title>" in response.text
         assert "/docs" not in response.text
         assert "grafana" not in response.text.lower()
     assert public_client.get("/app.js").status_code == 200
+    assert public_client.get("/lofi.js").status_code == 200
     assert public_client.get("/style.css").status_code == 200
 
 
 def test_asset_links_carry_a_content_hash(public_client: TestClient) -> None:
     """A deploy changes the links, so a CDN can't serve an old script with a new page."""
     page = public_client.get("/").text
-    for name in ("app.js", "style.css"):
+    for name in ("app.js", "lofi.js", "style.css"):
         link = re.search(rf'"{re.escape(name)}\?v=([0-9a-f]{{12}})"', page)
         assert link, name
         assert public_client.get(f"/{name}?v={link[1]}").status_code == 200
